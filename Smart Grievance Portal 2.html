@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Grievance Portal</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14232e;--mute:#5d6d78;--line:#d6dee4;--brand:#0b5d6b;--bi:#fff;--acc:#e8a317;--hi:#b3261e;--md:#9a6700;--lo:#17703d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a21;--card:#16262f;--ink:#e8f0f4;--mute:#9fb0ba;--line:#2a3d48;--brand:#4fc3d4;--bi:#06242a;--hi:#ff8a80;--md:#f2c14e;--lo:#6fd69a}}
+:root[data-theme="dark"]{--bg:#0e1a21;--card:#16262f;--ink:#e8f0f4;--mute:#9fb0ba;--line:#2a3d48;--brand:#4fc3d4;--bi:#06242a;--hi:#ff8a80;--md:#f2c14e;--lo:#6fd69a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Tamil",sans-serif;line-height:1.5}
+header{background:var(--brand);color:var(--bi);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.3rem}
+main{max-width:1000px;margin:0 auto;padding:18px 20px 40px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.g{grid-template-columns:1fr}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:1.1rem}
+label{display:block;font-weight:600;margin:10px 0 3px;font-size:.9rem}
+input,textarea,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:90px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{background:var(--brand);color:var(--bi);border:0;padding:9px 15px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;margin:10px 6px 0 0}
+.b.o{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.h{color:var(--mute);font-size:.86rem}
+.t{display:inline-block;padding:1px 9px;border-radius:99px;border:1px solid currentColor;font-size:.8rem;font-weight:700;margin-right:5px}
+.hi{color:var(--hi)}.md{color:var(--md)}.lo{color:var(--lo)}
+.s{display:flex;gap:3px;margin:8px 0 2px}.s i{flex:1;height:7px;border-radius:4px;background:var(--line)}.s i.on{background:var(--brand)}
+.im{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.im img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.tl{margin:8px 0 0;padding-left:16px;font-size:.86rem;color:var(--mute)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.st div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.st b{font-size:1.5rem;display:block}
+.br{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:4px 0}.br span:first-child{width:120px;flex:none}.br u{display:block;height:12px;background:var(--brand);border-radius:6px;text-decoration:none}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.86rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+body.lgn header{display:none}body.lgn main{max-width:none;padding:0}
+.lg{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}@media(max-width:760px){.lg{grid-template-columns:1fr}}
+.hero{background:#3b2a8c;color:#fff;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero h1{margin:0;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;max-width:14ch}
+.hero p{margin:0;color:#d9d3ff;max-width:44ch}.hero svg{width:100%;max-width:480px;height:auto;border-radius:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:#2a1d6e;border:1px solid #6b57d6;border-radius:99px;padding:5px 12px;font-size:.88rem}
+.fm{padding:36px 28px;display:flex;flex-direction:column;justify-content:center;max-width:460px;width:100%;margin:auto}
+.fm .b{background:#4a35b5;color:#fff;width:100%;margin:16px 0 0;padding:12px}
+.fm select:focus-visible,.fm input:focus-visible,.fm .b:focus-visible{outline-color:#ffb703}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Smart Grievance Portal</h1><div id="who"></div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const CATS={"Road Damage":["road","pothole","kuzhi","crack","சாலை","குழி"],"Street Light":["street light","streetlight","lamp","dark","இருட்டு"],"Garbage":["garbage","kuppai","waste","trash","குப்பை"],"Water Supply":["water","thanni","thanneer","tap","pipe","தண்ணீர்","குடிநீர்"],"Drainage":["drain","sewage","gutter","overflow"],"Public Transport":["bus","metro","train","transport"],"Other":[]};
+const DEPT={"Road Damage":"Road Dept","Street Light":"Electrical Dept","Garbage":"Sanitation Dept","Water Supply":"Water Board","Drainage":"Drainage Dept","Public Transport":"Transport Dept","Other":"General Dept"};
+const DEPTS=[...new Set(Object.values(DEPT))];
+const HI=["pothole","accident","danger","urgent","child","kuzhandhai","fire","shock","open drain","emergency"];
+const ST=["PENDING","ASSIGNED","IN_PROGRESS","RESOLVED","CLOSED"];
+let D={c:[]},S=null,F={};
+try{D=JSON.parse(localStorage.getItem("gv2")||'{"c":[]}');S=JSON.parse(sessionStorage.getItem("gs")||"null")}catch(e){}
+const save=()=>{try{localStorage.setItem("gv2",JSON.stringify(D))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const add=(c,st,r,by)=>{c.st=st;c.up.push({st,r,by,at:new Date().toLocaleString("en-IN")})};
+function sweep(){D.c.forEach(c=>{if(c.st!=="RESOLVED"&&c.st!=="CLOSED"&&Date.now()>c.dl&&!c.esc){c.esc=true;c.officer="Senior Officer";add(c,c.st,"Deadline crossed. Escalated to Senior Officer.","System")}});save()}
+function left(c){if(c.st==="RESOLVED"||c.st==="CLOSED")return"";const m=c.dl-Date.now();if(m<0)return`<span class="t hi">Overdue ${Math.ceil(-m/36e5)}h</span>`;return`<span class="t">${Math.floor(m/36e5)}h ${Math.floor(m%36e5/6e4)}m left</span>`}
+const imgs=a=>(a||[]).length?`<div class="im">${a.map(s=>`<img src="${s}" alt="Photo">`).join("")}</div>`:"";
+const steps=c=>`<div class="s">${ST.map((_,i)=>`<i class="${i<=ST.indexOf(c.st)?"on":""}"></i>`).join("")}</div>`;
+const pc=c=>({High:"hi",Medium:"md",Low:"lo"}[c.pr]);
+function classify(t){const s=" "+t.toLowerCase();let best="Other",n=0;for(const k in CATS){const m=CATS[k].filter(w=>s.includes(w)).length;if(m>n){n=m;best=k}}
+ const pr=HI.some(w=>s.includes(w))?"High":/days|naal|week/.test(s)?"Medium":"Low";return{cat:best,pr}}
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+function card(c,extra){return`<div class="p"><b>${c.id}</b> · ${esc(c.title)}<br><span class="t ${pc(c)}">${c.pr}</span><span class="t">${esc(c.cat)}</span>${left(c)}${c.esc?'<span class="t hi">Escalated</span>':""}
+<p class="h">${esc(c.desc)}<br>📍 ${esc(c.loc)} · ${esc(c.dept)} · ${esc(c.officer)}${c.sup?` · ${c.sup} similar reports`:""}</p>${imgs(c.img)}${steps(c)}<b>${c.st}</b>
+${c.action?`<p class="h">Action taken: ${esc(c.action)}</p>${imgs(c.proof)}`:""}
+<ul class="tl">${c.up.map(u=>`<li>${u.st} · ${esc(u.r)} (${esc(u.by)}, ${u.at})</li>`).join("")}</ul>${extra||""}</div>`}
+function vLogin(){return`<div class="lg"><div class="hero"><svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a street with a pothole, street light, bin and water drop"><rect width="480" height="300" rx="14" fill="#5b46c9"/><circle cx="410" cy="56" r="28" fill="#ffb703"/><path d="M70 40c10 16 16 24 16 34a16 16 0 0 1-32 0c0-10 6-18 16-34z" fill="#7dd3fc"/><g fill="#2a1d6e"><rect x="30" y="120" width="70" height="125"/><rect x="110" y="88" width="62" height="157"/><rect x="182" y="132" width="84" height="113"/></g><g fill="#ffd166"><rect x="44" y="136" width="12" height="12"/><rect x="70" y="136" width="12" height="12"/><rect x="44" y="164" width="12" height="12"/><rect x="126" y="106" width="12" height="12"/><rect x="148" y="106" width="12" height="12"/><rect x="126" y="134" width="12" height="12"/><rect x="200" y="150" width="12" height="12"/><rect x="228" y="150" width="12" height="12"/></g><rect y="240" width="480" height="60" fill="#1d1450"/><g fill="#ffb703"><rect x="20" y="268" width="40" height="6"/><rect x="100" y="268" width="40" height="6"/><rect x="180" y="268" width="40" height="6"/></g><rect x="286" y="112" width="6" height="130" fill="#cfc8ff"/><path d="M289 114h40" stroke="#cfc8ff" stroke-width="6"/><circle cx="329" cy="122" r="26" fill="#ffd166" opacity=".25"/><circle cx="329" cy="122" r="9" fill="#ffd166"/><ellipse cx="400" cy="272" rx="40" ry="11" fill="#0d0830" stroke="#ffb703" stroke-width="3"/><rect x="350" y="200" width="32" height="40" rx="4" fill="#34d399"/><rect x="346" y="194" width="40" height="8" rx="3" fill="#10b981"/></svg><h1>Report it. Track it. See it fixed.</h1><p>Raise a complaint with a photo and location. Every complaint gets a 24-hour deadline and an officer.</p><div class="chips"><span>📷 Photo proof</span><span>⏱ 24h deadline</span><span>🤖 AI sorting</span></div></div>
+<div class="fm"><h2>Login</h2><p class="h">Demo login. Real register and password login come with the Spring Boot backend.</p>
+<label for="rl">Role</label><select id="rl"><option>Citizen</option><option>Officer</option><option>Admin</option></select>
+<label for="nm">Your name (citizen)</label><input id="nm" autocomplete="name">
+<label for="dp">Department (officer)</label><select id="dp">${DEPTS.map(d=>`<option>${d}</option>`).join("")}</select>
+<button class="b" data-a="login">Login</button><p id="er" class="h hi" role="alert"></p></div></div>`}
+function vCit(){const m=D.c.filter(c=>c.cz===S.name);return`<div class="g"><div><div class="p"><h2>Raise a complaint</h2>
+<label for="ti">Title</label><input id="ti"><label for="ds">Description</label><textarea id="ds" placeholder="Tamil, Tanglish or English"></textarea>
+<label for="ct">Category</label><select id="ct"><option>Auto-detect (AI)</option>${Object.keys(CATS).map(k=>`<option>${k}</option>`).join("")}</select>
+<label for="lc">Location</label><input id="lc" placeholder="Street, area">
+<label for="ph">Photos (up to 3)</label><input id="ph" type="file" accept="image/*" multiple><div id="pv-ph"></div>
+<button class="b" data-a="raise">Submit complaint</button><p id="er" class="h hi" role="alert"></p></div></div>
+<div><h2>My complaints</h2>${m.length?m.map(c=>card(c,c.st==="RESOLVED"?`<p><b>Is it solved?</b></p><button class="b" data-a="yes" data-i="${c.id}">Yes, close it</button><button class="b o" data-a="no" data-i="${c.id}">No, reopen</button>`:c.st==="CLOSED"&&!c.fb?`<label for="rt${c.id}">Rate the service</label><select id="rt${c.id}"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="cm${c.id}" placeholder="Comment"><button class="b" data-a="fb" data-i="${c.id}">Send feedback</button>`:c.fb?`<p class="h">Feedback: ${c.fb.r}/5 ${esc(c.fb.m)}</p>`:"")).join(""):'<p class="h">No complaints yet.</p>'}</div></div>`}
+function vOff(){const m=D.c.filter(c=>c.dept===S.dept&&c.st!=="CLOSED");return`<h2>Assigned to ${esc(S.dept)}</h2>${m.length?m.map(c=>card(c,c.st==="ASSIGNED"?`<button class="b" data-a="acc" data-i="${c.id}">Accept</button>`:c.st==="IN_PROGRESS"?`<label for="ac${c.id}">Action taken</label><input id="ac${c.id}"><label for="pf${c.id}">After photo</label><input id="pf${c.id}" type="file" accept="image/*"><div id="pv-pf${c.id}"></div><button class="b" data-a="res" data-i="${c.id}">Mark resolved</button>`:"")).join(""):'<p class="h">Nothing assigned.</p>'}`}
+function vAdm(){const a=D.c,n=s=>a.filter(c=>c.st===s).length,od=a.filter(c=>c.st!=="RESOLVED"&&c.st!=="CLOSED"&&Date.now()>c.dl).length,mx=Math.max(1,...Object.keys(CATS).map(k=>a.filter(c=>c.cat===k).length));
+return`<div class="st"><div><b>${a.length}</b>Total</div><div><b>${n("ASSIGNED")+n("PENDING")}</b>Pending</div><div><b>${n("IN_PROGRESS")}</b>In progress</div><div><b>${n("RESOLVED")+n("CLOSED")}</b>Resolved</div><div><b class="hi">${od}</b>Overdue</div></div>
+<div class="p" style="margin-top:14px"><h2>By category</h2>${Object.keys(CATS).map(k=>{const v=a.filter(c=>c.cat===k).length;return`<div class="br"><span>${k}</span><u style="width:${v/mx*60}%"></u>${v}</div>`}).join("")}
+<button class="b o" data-a="ff">Demo: jump 25 hours ahead</button></div>
+<div class="p w"><h2>All complaints</h2><table><tr><th>ID</th><th>Issue</th><th>Status</th><th>Department</th><th></th></tr>${a.map(c=>`<tr><td>${c.id}</td><td>${esc(c.title)}<br><span class="t ${pc(c)}">${c.pr}</span>${left(c)}</td><td>${c.st}</td>
+<td><select id="as${c.id}">${DEPTS.map(d=>`<option${d===c.dept?" selected":""}>${d}</option>`).join("")}</select><button class="b o" data-a="asg" data-i="${c.id}">Assign</button></td><td>${c.st!=="CLOSED"&&c.st!=="RESOLVED"&&!c.esc?`<button class="b o" data-a="esc" data-i="${c.id}">Escalate</button>`:c.esc?'<span class="t hi">Escalated</span>':""}</td></tr>`).join("")}</table></div>`}
+function render(){sweep();document.body.classList.toggle("lgn",!S);$("#who").innerHTML=S?`${esc(S.role)}: ${esc(S.role==="Officer"?S.dept:S.name)} <button class="b o" style="color:var(--bi);border-color:var(--bi)" data-a="out">Logout</button>`:"";
+$("#app").innerHTML=!S?vLogin():S.role==="Citizen"?vCit():S.role==="Officer"?vOff():vAdm()}
+const get=id=>D.c.find(c=>c.id===id);
+const A={
+login(){const r=$("#rl").value,n=$("#nm").value.trim();if(r==="Citizen"&&n.length<2){$("#er").textContent="Enter your name.";return}S={role:r,name:r==="Admin"?"Admin":n||"Officer",dept:$("#dp").value};try{sessionStorage.setItem("gs",JSON.stringify(S))}catch(e){}render()},
+out(){S=null;try{sessionStorage.removeItem("gs")}catch(e){}render()},
+raise(){const ti=$("#ti").value.trim(),ds=$("#ds").value.trim(),lc=$("#lc").value.trim();if(!ti||ds.length<10||!lc){$("#er").textContent="Add a title, a description (10+ characters) and a location.";return}
+ const ai=classify(ti+" "+ds),cs=$("#ct").value,cat=cs.startsWith("Auto")?ai.cat:cs;
+ const dup=D.c.find(c=>c.cat===cat&&c.st!=="CLOSED"&&c.loc.toLowerCase()===lc.toLowerCase());
+ if(dup){dup.sup=(dup.sup||0)+1;save();$("#er").textContent=`Similar complaint already exists: ${dup.id}. Your report was added to it.`;return}
+ const id="GRV-2026-"+String(D.c.length+1).padStart(4,"0"),now=Date.now();
+ const c={id,title:ti,desc:ds,cat,loc:lc,img:F.ph||[],pr:ai.pr,cz:S.name,dept:DEPT[cat],officer:DEPT[cat]+" Officer",dl:now+864e5,up:[],esc:false};
+ add(c,"PENDING","Complaint received","Citizen");add(c,"ASSIGNED",`AI classified as ${cat}, ${ai.pr} priority. Assigned to ${c.dept}.`,"System");
+ D.c.unshift(c);F.ph=[];save();render()},
+acc(i){add(get(i),"IN_PROGRESS","Officer accepted the complaint",S.dept);save();render()},
+res(i){const a=$("#ac"+i).value.trim();if(!a)return;const c=get(i);c.action=a;c.proof=F["pf"+i]||[];add(c,"RESOLVED","Resolved: "+a,S.dept);save();render()},
+yes(i){add(get(i),"CLOSED","Citizen confirmed the fix","Citizen");save();render()},
+no(i){const c=get(i);c.dl=Date.now()+864e5;c.esc=false;add(c,"IN_PROGRESS","Citizen said not solved. Reopened with a new 24h deadline.","Citizen");save();render()},
+fb(i){get(i).fb={r:$("#rt"+i).value,m:$("#cm"+i).value};save();render()},
+asg(i){const c=get(i);c.dept=$("#as"+i).value;c.officer=c.dept+" Officer";add(c,c.st==="PENDING"?"ASSIGNED":c.st,"Admin assigned to "+c.dept,"Admin");save();render()},
+esc(i){const c=get(i);c.esc=true;c.officer="Senior Officer";add(c,c.st,"Admin escalated to Senior Officer","Admin");save();render()},
+ff(){D.c.forEach(c=>c.dl-=25*36e5);save();render()}};
+$("#app").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)A[b.dataset.a](b.dataset.i)});
+$("#app").addEventListener("change",async e=>{if(e.target.type==="file"){const a=[];for(const f of [...e.target.files].slice(0,3)){const d=await shrink(f);if(d)a.push(d)}F[e.target.id]=a;$("#pv-"+e.target.id).innerHTML=imgs(a)}});
+document.addEventListener("change",e=>{if(e.target.id==="rl"){}});
+render();
+</script>
+</body>
+</html>
